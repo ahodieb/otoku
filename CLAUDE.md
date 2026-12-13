@@ -70,6 +70,7 @@ saved item stores the rate it was decided at.
   (service worker is skipped on localhost; add `?sw` to test offline).
 - This folder is its own git repo: `github.com/ahodieb/otoku`, commits as
   the personal gmail (repo-local `user.email`). Push via keychain creds.
-- GitHub Pages serves `main` / root at https://ahodieb.github.io/otoku/.
+- GitHub Pages serves `main` / root at https://www.abdallahhodieb.com/otoku/
+  (custom domain of the user site; blocked by the corp firewall on the work Mac).
   Deploy = bump `VERSION` in `sw.js`, commit, push. Installed phones pick
   up the new version on the next launch after it downloads.
