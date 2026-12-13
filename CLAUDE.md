@@ -28,10 +28,10 @@ missing either price sit in **To check**; with both they're **Checked**.
 To-check items follow today's rate; checked items keep the rate they were
 decided at. Sections start collapsed (state remembered).
 
-Nothing is deleted directly: swipe left → **Archive** (Archived section,
-swipe again → Restore). Permanent delete only from the form on an
-archived item, with two taps. List rows use `.line`/`.track`; `.row` is
-the settings sheet's class.
+Nothing is deleted directly: swipe left → **Archive** (Archived section).
+Swiping an archived row shows **Restore** and **Delete**; Delete (and
+"Delete forever" in the form) needs a second tap within 3 s. List rows use
+`.line`/`.track`/`.act`; `.row` is the settings sheet's class.
 
 `dev/demo.html` (localhost) replaces saved items with `dev/demo.json`
 (30 fake items) and keeps settings.
@@ -72,5 +72,6 @@ saved item stores the rate it was decided at.
   the personal gmail (repo-local `user.email`). Push via keychain creds.
 - GitHub Pages serves `main` / root at https://www.abdallahhodieb.com/otoku/
   (custom domain of the user site; blocked by the corp firewall on the work Mac).
-  Deploy = bump `VERSION` in `sw.js`, commit, push. Installed phones pick
-  up the new version on the next launch after it downloads.
+  Deploy = bump `VERSION` in `sw.js`, commit, push. Pages' CDN caches for
+  ~10 min; after that, opening the app fetches the new `sw.js`, which takes
+  over and the page reloads itself once (`controllerchange` in app.js).

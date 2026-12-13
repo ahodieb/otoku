@@ -95,13 +95,15 @@ h1 .ro { font: 400 15px var(--mono); color: var(--mute); letter-spacing: 0.04em;
 .saved li { border-bottom: 1px solid var(--line); }
 .saved li.item { position: relative; overflow: hidden; cursor: pointer; }
 /* row + action button side by side on one strip; swiping slides the strip */
-.track { display: flex; width: calc(100% + 100px); transition: transform .18s ease-out; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.track { display: flex; transition: transform .18s ease-out; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .line {
   flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: center;
   padding: 11px 0;
 }
-.swdel { flex: 0 0 88px; margin-left: 12px; background: var(--fg); color: var(--bg); font-weight: 600; font-size: 15px; }
-li.archived .swdel { background: var(--yes); color: #fff; }
+.act { flex: 0 0 88px; background: var(--fg); color: var(--bg); font-weight: 600; font-size: 15px; }
+.line + .act { margin-left: 12px; }
+.act.restore { background: var(--yes); color: #fff; }
+.act.delete { background: var(--no); color: #fff; }
 li.archived .line { color: var(--mute); }
 li.archived .g { opacity: .45; }
 .saved li.editing .line { box-shadow: inset 3px 0 0 var(--fg); padding-left: 10px; }

@@ -1,6 +1,6 @@
 // Offline shell: cache-first for our own files, network-only for rate APIs.
 // Bump VERSION whenever any file below changes, or phones keep the old copy.
-const VERSION = 'otoku-1';
+const VERSION = 'otoku-2';
 const FILES = [
   './', 'index.html', 'app.css', 'app.js', 'calc.js', 'manifest.webmanifest',
   'icon.svg', 'icon-180.png', 'icon-512.png',

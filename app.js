@@ -223,11 +223,16 @@ function itemRow(it) {
     right = r.localMax > 0 ? `≤ ${loc(Math.floor(r.localMax), p)}` : '—';
   }
   if (it.archived) cls += ' archived';
+  const acts = it.archived
+    ? '<button type="button" class="act restore" data-act="restore" tabindex="-1">Restore</button>' +
+      '<button type="button" class="act delete" data-act="delete" tabindex="-1">Delete</button>'
+    : '<button type="button" class="act" data-act="archive" tabindex="-1">Archive</button>';
+  // Track is the row plus its action buttons (12px gap + 88px each).
+  const extra = 12 + 88 * (it.archived ? 2 : 1);
   return `<li data-id="${it.id}" class="item ${cls} ${it.id === editing ? 'editing' : ''}">
-    <div class="track"><div class="line">${g}
+    <div class="track" style="width: calc(100% + ${extra}px)"><div class="line">${g}
       <span class="n"><span>${esc(it.name || '—')}</span><small>${detail}</small></span>
-      <span class="s">${right}</span></div>
-      <button type="button" class="swdel" tabindex="-1">${it.archived ? 'Restore' : 'Archive'}</button></div></li>`;
+      <span class="s">${right}</span></div>${acts}</div></li>`;
 }
 
 function renderItems() {
@@ -264,6 +269,21 @@ function closeRow() {
   openRow = null;
 }
 
+// Swipe buttons. Delete (archived rows only) needs a second tap within 3 s.
+function rowAction(btn) {
+  const id = btn.closest('li').dataset.id;
+  if (btn.dataset.act !== 'delete') { toggleArchive(id); return; }
+  if (!btn.dataset.armed) {
+    btn.dataset.armed = '1';
+    btn.textContent = 'Sure?';
+    setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = 'Delete'; } }, 3000);
+    return;
+  }
+  state.items = state.items.filter((x) => x.id !== id);
+  persist();
+  if (editing === id) clearForm(); else renderItems();
+}
+
 // Archive is the undoable "delete": swipe again in Archived to restore.
 function toggleArchive(id) {
   const it = state.items.find((x) => x.id === id);
@@ -275,8 +295,8 @@ function toggleArchive(id) {
 
 $('items').addEventListener('pointerdown', (e) => {
   const li = e.target.closest('li[data-id]');
-  if (!li || e.target.closest('.swdel')) return;
-  const btn = li.querySelector('.swdel');
+  if (!li || e.target.closest('.act')) return;
+  const btn = [...li.querySelectorAll('.act')].pop();
   // How far to slide: measured, so it always matches the CSS (gap + button).
   const w = btn.offsetLeft + btn.offsetWidth - li.clientWidth;
   swipe = { li, row: li.querySelector('.track'), x0: e.clientX, y0: e.clientY, dx: 0, w,
@@ -444,8 +464,8 @@ $('clear').addEventListener('click', clearForm);
 $('del').addEventListener('click', deleteItem);
 $('items').addEventListener('click', (e) => {
   if (swallowClick) { swallowClick = false; return; }
-  const del = e.target.closest('.swdel');
-  if (del) { toggleArchive(del.closest('li').dataset.id); return; }
+  const act = e.target.closest('.act');
+  if (act) { rowAction(act); return; }
   if (openRow) { closeRow(); return; }   // a tap anywhere closes an open row first
   const sec = e.target.closest('li[data-sec]')?.dataset.sec;
   if (sec) { state.ui.collapsed[sec] = !state.ui.collapsed[sec]; persist(); renderItems(); return; }
@@ -477,6 +497,15 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) refr
 // Offline cache. Skipped on localhost so edits show on reload; add ?sw to test it.
 const local = ['localhost', '127.0.0.1'].includes(location.hostname);
 if ('serviceWorker' in navigator) {
-  if (!local || location.search.includes('sw')) navigator.serviceWorker.register('sw.js');
+  if (!local || location.search.includes('sw')) {
+    navigator.serviceWorker.register('sw.js');
+    // A new version took over (sw.js skipWaiting + claim): reload once to show it.
+    // Skipped on the very first install, when there was no previous version.
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloaded) { reloaded = true; location.reload(); }
+    });
+  }
   else navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister()));
 }
