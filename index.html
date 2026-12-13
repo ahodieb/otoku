@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Otoku お得</title>
+<meta name="theme-color" content="#fbfbf9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Otoku">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1 aria-label="Otoku"><span class="jp" lang="ja">お得</span><span class="ro">otoku</span></h1>
+    <div class="topr">
+      <button id="rateBtn" class="rate" aria-label="Exchange rate"></button>
+      <button id="gear" class="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </div>
+  </header>
+
+  <form id="calc" class="calc" autocomplete="off">
+    <!-- 1 · convert -->
+    <label class="money here"><span id="sym" class="sym">¥</span>
+      <input id="local" inputmode="decimal" placeholder="price" enterkeyhint="next" autofocus></label>
+    <div id="conv" class="conv" aria-live="polite"></div>
+    <!-- 2 · compare -->
+    <label class="money uk"><span class="sym">£</span>
+      <input id="uk" inputmode="decimal" placeholder="UK price" enterkeyhint="next"></label>
+    <div id="verdict" class="verdict" aria-live="polite"></div>
+    <!-- 3 · bookmark -->
+    <div class="actions">
+      <input id="name" class="name" placeholder="Item" enterkeyhint="done">
+      <button id="save" type="submit" class="primary">Save</button>
+      <button id="clear" type="button" class="ghost" aria-label="Clear">✕</button>
+    </div>
+    <button id="del" type="button" class="del" hidden>Delete item</button>
+  </form>
+
+  <section class="saved">
+    <ol id="items"></ol>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" class="sheet">
+    <header><h2>Settings</h2><button class="ghost" aria-label="Close">✕</button></header>
+
+    <div class="row"><span class="k">Where</span>
+      <div id="profiles" class="seg"></div></div>
+
+    <div class="row"><span class="k">Buy if saves</span>
+      <div class="v">≥ £<input id="thrGBP" inputmode="decimal" size="3"> or ≥ <input id="thrPct" inputmode="decimal" size="2">%</div></div>
+
+    <div class="row"><span class="k" id="taxLabel">Tax</span>
+      <div class="v" id="taxFields"></div></div>
+
+    <div class="row"><span class="k">Rate</span>
+      <div class="v">£1 = <input id="rateIn" inputmode="decimal" size="6"> <span id="rateSym"></span>
+        <button type="button" id="refresh" class="ghost" aria-label="Update rate">↻</button></div></div>
+    <p id="rateInfo" class="note"></p>
+
+    <div class="row"><span class="k">Data</span>
+      <div class="v"><button type="button" id="export" class="ghost">Export</button>
+        <label class="ghost btn">Import<input id="import" type="file" accept="application/json,.json" hidden></label></div></div>
+  </form>
+</dialog>
+</body>
+</html>

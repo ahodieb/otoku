@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#fbfbf9"/>
+  <text x="256" y="318" text-anchor="middle" font-family="PlexJP, Hiragino Sans, sans-serif" font-weight="700" font-size="200" fill="#bc002d">お得</text>
+  <rect x="96" y="372" width="320" height="10" fill="#111111"/>
+</svg>

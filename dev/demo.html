@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Load demo data</title>
+<!-- Dev only: replaces saved items with dev/demo.json, keeps settings and rates. -->
+<script type="module">
+const KEY = 'shouldibuy.v1';
+const { items } = await (await fetch('demo.json', { cache: 'no-store' })).json();
+const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+localStorage.setItem(KEY, JSON.stringify({ ...s, items }));
+location.replace('../');
+</script>
